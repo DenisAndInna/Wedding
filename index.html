@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3ef">
+  <meta name="description" content="Свадебное приглашение Дениса и Инны — 3 июля 2027 года.">
+  <title>Денис & Инна — 3 июля 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="hero__veil"></div>
+      <div class="hero__content">
+        <p class="eyebrow">ПРИГЛАШЕНИЕ НА СВАДЬБУ</p>
+        <p class="hero__small">С большой любовью приглашаем вас</p>
+        <h1>Денис <span>&</span> Инна</h1>
+        <div class="ornament" aria-hidden="true">✦</div>
+        <p class="hero__date">03 · 07 · 2027</p>
+        <a class="button button--light" href="#rsvp">Ответить на приглашение</a>
+      </div>
+      <div class="hero__bottom">ОДИН ДЕНЬ · ОДНА ИСТОРИЯ · ЦЕЛАЯ ЖИЗНЬ</div>
+    </section>
+
+    <section class="intro section">
+      <p class="eyebrow">ДОРОГИЕ НАШИ</p>
+      <h2>Будем счастливы<br>разделить этот день с вами</h2>
+      <p class="body-copy">В нашей жизни скоро случится особенное событие. Нам очень хочется, чтобы рядом были самые близкие и дорогие люди. С радостью приглашаем вас стать частью нашей семейной истории!</p>
+      <div class="divider"><span>❧</span></div>
+      <p class="date-line">СУББОТА <b>·</b> 3 ИЮЛЯ 2027</p>
+      <div class="countdown" aria-label="Обратный отсчёт до свадьбы">
+        <div><strong id="days">—</strong><span>дней</span></div>
+        <div><strong id="hours">—</strong><span>часов</span></div>
+        <div><strong id="minutes">—</strong><span>минут</span></div>
+        <div><strong id="seconds">—</strong><span>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="details section">
+      <p class="eyebrow">ПЛАН НАШЕГО ДНЯ</p>
+      <h2>Встречаемся<br>на празднике любви</h2>
+      <div class="timeline">
+        <article class="timeline__item">
+          <span class="timeline__icon">♡</span>
+          <div><h3>Сбор гостей</h3><p>Будем рады обняться и разделить первые эмоции</p><small>Время уточняется</small></div>
+        </article>
+        <article class="timeline__item">
+          <span class="timeline__icon">✧</span>
+          <div><h3>Церемония</h3><p>Момент, с которого начнётся наша семейная история</p><small>Время уточняется</small></div>
+        </article>
+        <article class="timeline__item">
+          <span class="timeline__icon">♧</span>
+          <div><h3>Праздничный вечер</h3><p>Тёплые слова, вкусная еда, танцы и много улыбок</p><small>Время уточняется</small></div>
+        </article>
+      </div>
+      <div class="note"><b>Место проведения</b><p>Название площадки и адрес добавим, когда определимся с местом.</p></div>
+    </section>
+
+    <section class="rsvp section" id="rsvp">
+      <p class="eyebrow">ПОЖАЛУЙСТА, ОТВЕТЬТЕ</p>
+      <h2>Вы с нами?</h2>
+      <p class="body-copy">Заполните, пожалуйста, небольшую анкету до <strong>1 июня 2027 года</strong>, чтобы мы могли всё подготовить.</p>
+
+      <form id="rsvp-form">
+        <label>Ваше имя и фамилия <em>*</em>
+          <input name="guestName" autocomplete="name" required maxlength="120" placeholder="Например, Анна Иванова">
+        </label>
+
+        <fieldset>
+          <legend>Сможете присутствовать? <em>*</em></legend>
+          <label class="choice"><input type="radio" name="attendance" value="Да, буду" required> <span>С радостью буду!</span></label>
+          <label class="choice"><input type="radio" name="attendance" value="К сожалению, не смогу"> <span>К сожалению, не смогу</span></label>
+        </fieldset>
+
+        <div id="attending-fields" class="conditional" hidden>
+          <fieldset>
+            <legend>Вы придёте один/одна или с парой?</legend>
+            <label class="choice"><input type="radio" name="company" value="Один/одна" checked> <span>Один/одна</span></label>
+            <label class="choice"><input type="radio" name="company" value="С парой"> <span>С парой</span></label>
+          </fieldset>
+          <label id="companion-wrap" hidden>Имя спутника/спутницы
+            <input name="companionName" maxlength="120" placeholder="Имя и фамилия">
+          </label>
+          <label>Пожелания по меню
+            <textarea name="menu" rows="3" maxlength="1000" placeholder="Например, предпочитаю рыбу, не ем мясо…"></textarea>
+          </label>
+          <label>Есть ли аллергии или ограничения в питании?
+            <textarea name="allergies" rows="2" maxlength="1000" placeholder="Если нет — оставьте поле пустым"></textarea>
+          </label>
+        </div>
+
+        <label>Пожелания молодожёнам
+          <textarea name="wishes" rows="3" maxlength="1500" placeholder="Нам будет очень приятно прочитать ваши слова"></textarea>
+        </label>
+
+        <button class="button" id="submit-button" type="submit">Отправить ответ</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="privacy">Ваши ответы увидят только молодожёны и будут использованы для организации праздника.</p>
+      </form>
+    </section>
+
+    <footer>
+      <div class="divider"><span>✦</span></div>
+      <p class="footer-names">Денис & Инна</p>
+      <p>С нетерпением ждём встречи!</p>
+      <small>03 · 07 · 2027</small>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
