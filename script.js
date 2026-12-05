@@ -1,4 +1,12 @@
 // URL развёрнутого Google Apps Script Web App
+// При каждом обновлении начинаем страницу с самого верха
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+window.addEventListener("load", () => {
+  window.scrollTo(0, 0);
+});
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxXOf-u_kthTbyeiXVyy3AM8fwcT41iOJsdN64mDB6OAehpfSumkZ-BbNB2fMjL_vBfBg/exec";
 
 const weddingDate = new Date("2027-07-03T15:00:00+03:00");
@@ -44,6 +52,13 @@ function openInvite() {
     intro.classList.add("gone");
 
     document.body.style.overflow = "";
+
+    // После открытия показываем основную страницу сверху
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant"
+    });
 
     setTimeout(() => {
       intro.style.display = "none";
