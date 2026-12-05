@@ -1411,35 +1411,56 @@ footer.section--sage {
   }
 }
 
-/* ===== ИСПРАВЛЕНИЕ КОНВЕРТА НА ТЕЛЕФОНАХ ===== */
 
-@media (max-width: 600px) {
+/* ===== КОНВЕРТ: МОБИЛЬНАЯ ВЕРСИЯ ===== */
 
-  /* Вводный экран */
+@media (max-width: 600px) and (orientation: portrait) {
+
   #intro {
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
-    padding: 20px 14px;
+    padding:  max(12px, env(safe-area-inset-top))
+              12px
+              max(12px, env(safe-area-inset-bottom));
     box-sizing: border-box;
+    display: grid;
+    place-items: center;
     overflow: hidden;
   }
 
-  /* Область конверта */
+  .intro__inner {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+
   .envelope {
-    width: min(92vw, 430px);
+    width: min(92vw, 480px);
+    height: clamp(230px, 36svh, 330px);
+    min-height: 0;
     max-width: none;
     margin: 0 auto;
     flex-shrink: 0;
   }
 
-  /* Не позволяем внутренним элементам сжимать конверт */
-  .envelope__paper,
-  .envelope__front,
-  .envelope__flap {
-    width: 100%;
+  .envelope__card {
+    gap: clamp(10px, 2vh, 18px);
+    padding: 8% 7% 7%;
+  }
+
+  .envelope__names {
+    font-size: clamp(44px, 7vh, 68px);
+  }
+
+  .envelope__seal {
+    width: 60px;
+    height: 60px;
+    top: 43%;
   }
 }
+
 
 /* ===== ДОРАБОТКА КОНВЕРТА ДЛЯ ВЕРТИКАЛЬНЫХ ТЕЛЕФОНОВ ===== */
 
