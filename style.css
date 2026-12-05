@@ -1412,46 +1412,58 @@ footer.section--sage {
 }
 
 
-/* ===== КОНВЕРТ: МОБИЛЬНАЯ ВЕРСИЯ ===== */
 
-@media (max-width: 600px) and (orientation: portrait) {
+/* ===== МОБИЛЬНЫЙ КОНВЕРТ: ЦЕНТРИРОВАНИЕ И ПРОПОРЦИИ ===== */
 
+@media screen and (max-width: 600px) and (orientation: portrait) {
+
+  /* Центрируем весь экран с конвертом */
+  .intro,
   #intro {
+    position: fixed;
+    inset: 0;
     width: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding:  max(12px, env(safe-area-inset-top))
-              12px
-              max(12px, env(safe-area-inset-bottom));
-    box-sizing: border-box;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding:
+      max(12px, env(safe-area-inset-top))
+      10px
+      max(12px, env(safe-area-inset-bottom));
     display: grid;
     place-items: center;
+    box-sizing: border-box;
     overflow: hidden;
   }
 
   .intro__inner {
+    position: relative;
     width: 100%;
     height: 100%;
+    min-width: 0;
     display: grid;
     place-items: center;
   }
 
+  /* Более широкий и прямоугольный конверт */
   .envelope {
-    width: min(92vw, 480px);
-    height: clamp(230px, 36svh, 330px);
+    position: relative;
+    width: min(94vw, 480px);
+    height: clamp(220px, 62vw, 290px);
     min-height: 0;
     max-width: none;
-    margin: 0 auto;
+    margin: 0;
     flex-shrink: 0;
   }
 
+  /* Внутреннее содержимое */
   .envelope__card {
-    gap: clamp(10px, 2vh, 18px);
-    padding: 8% 7% 7%;
+    gap: clamp(10px, 2vh, 17px);
+    padding: 7% 6% 6%;
   }
 
   .envelope__names {
-    font-size: clamp(44px, 7vh, 68px);
+    font-size: clamp(44px, 12vw, 62px);
   }
 
   .envelope__seal {
@@ -1461,39 +1473,3 @@ footer.section--sage {
   }
 }
 
-
-/* ===== ДОРАБОТКА КОНВЕРТА ДЛЯ ВЕРТИКАЛЬНЫХ ТЕЛЕФОНОВ ===== */
-
-@media (max-width: 600px) and (orientation: portrait) {
-
-  .intro {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-
-  .intro__inner {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .envelope {
-    width: min(96vw, 480px);
-    height: min(72svh, 620px);
-    min-height: 0;
-    flex-shrink: 0;
-  }
-
-  .envelope__card {
-    gap: clamp(14px, 2.5vh, 24px);
-    padding: 10% 6% 7%;
-  }
-
-  .envelope__names {
-    font-size: clamp(50px, 9vh, 76px);
-  }
-
-  .envelope__seal {
-    width: 66px;
-    height: 66px;
-  }
-}
