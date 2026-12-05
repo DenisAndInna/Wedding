@@ -1440,3 +1440,39 @@ footer.section--sage {
     width: 100%;
   }
 }
+
+/* ===== ДОРАБОТКА КОНВЕРТА ДЛЯ ВЕРТИКАЛЬНЫХ ТЕЛЕФОНОВ ===== */
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+  .intro {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .intro__inner {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .envelope {
+    width: min(96vw, 480px);
+    height: min(72svh, 620px);
+    min-height: 0;
+    flex-shrink: 0;
+  }
+
+  .envelope__card {
+    gap: clamp(14px, 2.5vh, 24px);
+    padding: 10% 6% 7%;
+  }
+
+  .envelope__names {
+    font-size: clamp(50px, 9vh, 76px);
+  }
+
+  .envelope__seal {
+    width: 66px;
+    height: 66px;
+  }
+}
