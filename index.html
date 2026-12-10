@@ -3,80 +3,295 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F3E4E1">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Свадебное приглашение Дениса и Инны — 3 июля 2027, агроусадьба «Качье», Гомельская область.">
-  <title>Денис & Инна — 3 июля 2027</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Денис &amp; Инна — 3 июля 2027</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cormorant+Garamond:wght@300;400;500&family=Cormorant+Infant:wght@300;400;500&family=Nunito:wght@300;400;500;600&family=Marck+Script&family=Great+Vibes&display=swap" rel="stylesheet">  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Cormorant+Infant:wght@300;400;500;600&family=Great+Vibes&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- Экран-конверт -->
+  <!-- Вступительный конверт. ID и классы сохранены для script.js -->
   <div class="intro" id="intro">
+    <div class="intro__grain"></div>
     <div class="intro__inner">
-      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть свадебное приглашение">
+      <div class="envelope envelope--art" id="envelope" role="button" tabindex="0" aria-label="Открыть свадебное приглашение">
         <div class="envelope__paper"></div>
-        <div class="envelope__flap"></div>
-        <div class="envelope__front"></div>
         <div class="envelope__card">
-          <p class="eyebrow">Приглашение на свадьбу</p>
+          <p class="eyebrow">Мы будем счастливы видеть вас</p>
           <p class="envelope__names"><span>Денис</span><i>и</i><span>Инна</span></p>
           <p class="envelope__date">03 · 07 · 2027</p>
         </div>
-        <div class="envelope__seal"
-     role="button"
-     tabindex="0"
-     aria-label="Открыть приглашение"><span>D</span><span>&amp;</span><span>I</span></div>
+        <div class="envelope__flap"></div>
+        <div class="envelope__front"></div>
+        <div class="envelope__lace" aria-hidden="true"></div>
+        <div class="envelope__seal" role="button" tabindex="0" aria-label="Открыть приглашение">
+          <span>Д</span><span class="seal-amp">&amp;</span><span>И</span>
+        </div>
       </div>
+      <p class="intro__hint">Нажмите на печать, чтобы открыть приглашение</p>
     </div>
   </div>
 
   <main id="site">
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a class="site-nav__brand" href="#top">Д <span>&amp;</span> И</a>
+      <button class="site-nav__menu-button" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="site-nav__links" id="site-nav-links">
+        <a href="#invitation">Приглашение</a>
+        <a href="#venue">Место</a>
+        <a href="#program">Программа</a>
+        <a href="#dresscode">Дресс-код</a>
+        <a href="#rsvp">Анкета</a>
+      </div>
+      <a class="site-nav__rsvp" href="#rsvp">Ответить <span>↗</span></a>
+    </nav>
 
-    <!-- 1. Обложка с монограммой -->
-<section class="page hero">
-  <div class="hero__veil"></div>
+    <!-- Главная обложка -->
+    <section class="page hero" id="top">
+      <div class="hero__wash"></div>
+      <div class="hero__content reveal">
+        <div class="hero__frame">
+          <span class="hero__frame-corner hero__frame-corner--tl"></span>
+          <span class="hero__frame-corner hero__frame-corner--tr"></span>
+          <span class="hero__frame-corner hero__frame-corner--bl"></span>
+          <span class="hero__frame-corner hero__frame-corner--br"></span>
+          <div class="monogram-wrap">
+            <img class="hero__wreath" src="images/wreath.png" alt="" aria-hidden="true">
+            <div class="monogram" aria-label="Денис и Инна">
+              <span class="monogram__letter">Д</span>
+              <span class="monogram__letter monogram__letter--second">И</span>
+              <span class="monogram__amp">&amp;</span>
+            </div>
+          </div>
+          <p class="hero__date">СУББОТА · 3 ИЮЛЯ · 2027</p>
+          <a class="button button--dark" href="#rsvp">Ответить на приглашение <span>↗</span></a>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#invitation" aria-label="Прокрутить вниз"><span></span></a>
+    </section>
 
- <div class="monogram">
-    <div class="monogram__names" aria-label="Денис и Инна">
-      <span class="name-line">ДЕНИС</span>
-      <span class="name-connector">и</span>
-      <span class="name-line name-line--second">ИННА</span>
-    </div>
-    <div class="monogram__ornament" aria-hidden="true">
-      <svg viewBox="0 0 300 45">
-        <path d="M10 22 C65 22 75 5 110 12 C130 16 130 30 150 22 C170 14 170 30 190 22 C225 5 235 22 290 22" fill="none" stroke="currentColor" stroke-width="1.1"/>
-        <path d="M145 22 Q150 10 155 22" fill="none" stroke="currentColor" stroke-width="1"/>
-      </svg>
-    </div>
-  </div>
-
-  <p class="hero__date">03 · 07 · 2027</p>
-  <a class="button" href="#rsvp">Ответить на приглашение</a>
-
-  <p class="hero__bottom">ОДИН ДЕНЬ · ОДНА ИСТОРИЯ · ЦЕЛАЯ ЖИЗНЬ</p>
-  <span class="scroll-hint">↓</span>
-</section>
-
-
-    <!-- 2. Приглашение -->
-    <section class="page section section--sage">
-      <div class="page__inner reveal">
-        <p class="eyebrow">Дорогие наши</p>
-        <h2>Будем счастливы<br>разделить этот день с вами</h2>
+    <!-- Приглашение -->
+    <section class="page section section--paper" id="invitation">
+      <div class="section__inner reveal invitation-card">
+        <p class="eyebrow">Самым дорогим людям</p>
+        <h1>Дорогие<br><em>гости!</em></h1>
         <p class="body-copy">В нашей жизни скоро случится особенное событие. Нам очень хочется, чтобы рядом были самые близкие и дорогие люди. С радостью приглашаем вас стать частью нашей семейной истории!</p>
-        <div class="divider">❧</div>
-        <p class="date-line">СУББОТА · 3 ИЮЛЯ 2027</p>
+        <p class="date-line">БУДЕМ СЧАСТЛИВЫ ВИДЕТЬ ВАС</p>
+        <div class="signature">Денис <span>&amp;</span> Инна</div>
       </div>
     </section>
 
-    <!-- 3. Таймер -->
-    <section class="page section section--powder">
-      <div class="page__inner reveal">
-        <p class="eyebrow">До торжества</p>
-        <h2>Осталось совсем немного</h2>
+    <!-- Место проведения -->
+    <section class="page section section--paper section--venue" id="venue">
+      <div class="section__inner reveal">
+        <p class="eyebrow">Где мы встретимся</p>
+        <h2>Место<br><em>нашей встречи</em></h2>
+        <div class="venue-card">
+          <div class="venue__photo">
+            <img src="images/usadba.jpg" alt="Агроусадьба «Качье»">
+            <span class="venue__photo-label">Гомельская область · Беларусь</span>
+          </div>
+          <div class="venue__info">
+            <p class="eyebrow">3 июля 2027</p>
+            <h3>Агроусадьба<br><em>«Качье»</em></h3>
+            <p>Праздник пройдёт в просторном белоснежном шатре на территории усадьбы: газоны, мощёные дорожки и вода совсем рядом.</p>
+            <p class="venue__address">Гомельский район, СТ «Автомобилист», 23<br>Гомельская область, Беларусь</p>
+            <a class="button button--dark" href="https://yandex.ru/maps/org/agrousadba_kachye/221254139237/" target="_blank" rel="noopener">Как добраться <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Программа -->
+    <section class="page section section--deep" id="program">
+      <div class="section__inner reveal">
+        <p class="eyebrow eyebrow--light">План нашего дня</p>
+        <h2>Программа<br><em>праздника</em></h2>
+        <div class="timeline">
+          <article class="timeline__item">
+            <div class="timeline__icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M32 9c-9 0-16 7-16 16 0 13 16 30 16 30s16-17 16-30C48 16 41 9 32 9Z"/><circle cx="32" cy="25" r="6"/></svg>
+            </div>
+            <span class="timeline__time">15:30</span>
+            <div class="timeline__content"><h3>Сбор гостей</h3></div>
+          </article>
+          <article class="timeline__item">
+            <div class="timeline__icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M18 48 32 12l14 36M22 39h20M25 31h14M29 22h6M13 51h38"/><path d="M32 12c-4-7-13-3-10 4 2 4 10 8 10 8s8-4 10-8c3-7-6-11-10-4Z"/></svg>
+            </div>
+            <span class="timeline__time">16:15</span>
+            <div class="timeline__content"><h3>Церемония</h3></div>
+          </article>
+          <article class="timeline__item">
+            <div class="timeline__icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M12 27h40v25H12zM18 27V17h28v10M24 17v-6h16v6M20 36h24M25 44h14"/><path d="M32 3v6M7 17l5 4M57 17l-5 4"/></svg>
+            </div>
+            <span class="timeline__time">17:15</span>
+            <div class="timeline__content"><h3>Банкет</h3></div>
+          </article>
+          <article class="timeline__item">
+            <div class="timeline__icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M15 27h34v24H15zM19 27c0-9 6-14 13-14 8 0 13 5 13 14M24 13l-5-6M32 13V5M40 13l5-6M23 38h18"/></svg>
+            </div>
+            <span class="timeline__time">21:00</span>
+            <div class="timeline__content"><h3>Торт</h3></div>
+          </article>
+          <article class="timeline__item">
+            <div class="timeline__icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M12 48h40M18 48c5-14 12-21 21-21 5 0 9 2 13 6M24 27l-8-7M42 27l8-7M32 23V10M24 17h16"/></svg>
+            </div>
+            <span class="timeline__time">23:00</span>
+            <div class="timeline__content"><h3>Финал</h3></div>
+          </article>
+          <article class="timeline__item">
+            <div class="timeline__icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M10 45h44M15 45l7-18h22l7 18M22 27l5-10h12l5 10M19 45v7M47 45v7M23 38h18"/><circle cx="22" cy="45" r="4"/><circle cx="44" cy="45" r="4"/></svg>
+            </div>
+            <span class="timeline__time">23:30</span>
+            <div class="timeline__content"><h3>Трансфер</h3></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Дресс-код -->
+    <section class="page section section--paper" id="dresscode">
+      <div class="section__inner reveal">
+        <p class="eyebrow">Будем красивой гармонией</p>
+        <h2>Дресс-код<br><em>свадьбы</em></h2>
+        <p class="body-copy">Мы будем признательны, если вы поддержите цветовую палитру нашего праздника.</p>
+        <img class="dresscode-art" src="images/table-setting.webp" alt="Акварельная сервировка с зелёными листьями и золотыми деталями">
+        <div class="palette" aria-label="Цветовая палитра свадьбы">
+          <div class="palette__swatch"><span style="--swatch:#aebbc7"></span><small>Голубой</small></div>
+          <div class="palette__swatch"><span style="--swatch:#d7aeb5"></span><small>Пыльная роза</small></div>
+          <div class="palette__swatch"><span style="--swatch:#bfcaa7"></span><small>Салатовый</small></div>
+          <div class="palette__swatch"><span style="--swatch:#5f7556"></span><small>Зелёный</small></div>
+          <div class="palette__swatch"><span style="--swatch:#cdbba5"></span><small>Песочный</small></div>
+          <div class="palette__swatch"><span style="--swatch:#d8c3a8"></span><small>Карамельный</small></div>
+          <div class="palette__swatch"><span style="--swatch:#8a796d"></span><small>Кофейный</small></div>
+          <div class="palette__swatch"><span style="--swatch:#4e4a45"></span><small>Графитовый</small></div>
+        </div>
+        <div class="dress-note">
+          <div><b>Джентльменам</b><p>Костюмы нейтральных или тёмных оттенков.</p></div>
+          <div><b>Дамам</b><p>Платья в пастельной, природной гамме.</p></div>
+          <div><b>Просьба</b><p>Избегать ярко-белого и цвета невесты.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Подарки и важные просьбы -->
+    <section class="page section section--mist" id="gifts">
+      <div class="section__inner reveal">
+        <p class="eyebrow">Небольшие пожелания</p>
+        <h2>От всего<br><em>сердца</em></h2>
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="info-card__symbol" aria-hidden="true">✧</span>
+            <h3>Ваше присутствие — уже подарок</h3>
+            <p>Пожалуйста, воздержитесь от покупки живых цветов: мы не успеем насладиться их красотой до отъезда. Отличной альтернативой станет бутылка любимого напитка или книга для нашей домашней коллекции.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-card__symbol" aria-hidden="true">♡</span>
+            <h3>Одна маленькая просьба</h3>
+            <p>Мы будем очень благодарны, если вы воздержитесь от криков «Горько!». Для нас ценен интимный стиль выражения чувств, и мы хотим, чтобы этот вечер звучал тепло и по-домашнему.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-card__symbol" aria-hidden="true">⌁</span>
+            <h3>Трансфер для гостей</h3>
+            <p>Для всех желающих будет организован трансфер из Гомеля до усадьбы и обратно. Пожалуйста, отметьте в анкете, нужен ли вам трансфер в обе стороны.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-card__symbol" aria-hidden="true">✉</span>
+            <h3>Организационные вопросы</h3>
+            <p>В день свадьбы мы будем немного заняты. По всем вопросам и сюрпризам вы сможете обратиться к нашему свадебному организатору: <em>имя и телефон</em>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Анкета: ID и name сохранены для текущего script.js -->
+    <section class="page section section--rsvp rsvp" id="rsvp">
+      <div class="section__inner reveal">
+        <p class="eyebrow eyebrow--light">Пожалуйста, ответьте</p>
+        <h2>Вы с нами?</h2>
+        <p class="section-lead section-lead--light">Будем благодарны, если вы заполните анкету до <b>1 апреля 2027 года</b>.</p>
+
+        <form id="rsvp-form">
+          <label class="form-label">Ваше имя и фамилия <em>*</em>
+            <input type="text" name="name" required placeholder="Например, Анна и Сергей">
+          </label>
+
+          <fieldset>
+            <legend>Сможете присутствовать? <em>*</em></legend>
+            <label class="choice"><input type="radio" name="attendance" value="Да, приду" required> <span>Да, приду с радостью</span></label>
+            <label class="choice"><input type="radio" name="attendance" value="К сожалению, нет"> <span>К сожалению, не смогу</span></label>
+          </fieldset>
+
+          <div class="conditional" id="attending-fields" hidden>
+            <fieldset>
+              <legend>Сколько вас будет?</legend>
+              <label class="choice"><input type="radio" name="guests" value="1" checked> <span>Буду один / одна</span></label>
+              <label class="choice"><input type="radio" name="guests" value="2"> <span>Приду с парой</span></label>
+            </fieldset>
+
+            <div class="conditional conditional--nested" id="companions-wrap" hidden>
+              <label class="form-label">Имена спутников
+                <input type="text" name="companions" placeholder="Через запятую">
+              </label>
+            </div>
+
+            <fieldset>
+              <legend>Нужен ли трансфер до усадьбы?</legend>
+              <label class="choice"><input type="radio" name="transferIn" value="Да" required> <span>Да, нужен</span></label>
+              <label class="choice"><input type="radio" name="transferIn" value="Нет" checked> <span>Нет, доберусь сам(а)</span></label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Нужен ли трансфер обратно?</legend>
+              <label class="choice"><input type="radio" name="transferOut" value="Да" required> <span>Да, нужен</span></label>
+              <label class="choice"><input type="radio" name="transferOut" value="Нет" checked> <span>Нет, доберусь сам(а)</span></label>
+            </fieldset>
+
+            <label class="form-label">Пожелания по меню
+              <input type="text" name="menu" placeholder="Например: предпочитаю мясо, не ем рыбу...">
+            </label>
+            <label class="form-label">Аллергии или ограничения в питании
+              <input type="text" name="allergies" placeholder="Например: без орехов, без лактозы">
+            </label>
+
+            <fieldset>
+              <legend>Какой алкоголь предпочитаете?</legend>
+              <label class="choice"><input type="radio" name="alco" value="1" checked> <span>Вино красное</span></label>
+              <label class="choice"><input type="radio" name="alco" value="2"> <span>Вино белое</span></label>
+              <label class="choice"><input type="radio" name="alco" value="3"> <span>Игристое</span></label>
+              <label class="choice"><input type="radio" name="alco" value="4"> <span>Водка</span></label>
+              <label class="choice"><input type="radio" name="alco" value="5"> <span>Виски</span></label>
+              <label class="choice"><input type="radio" name="alco" value="6"> <span>Коньяк</span></label>
+              <label class="choice"><input type="radio" name="alco" value="7"> <span>Безалкогольные напитки</span></label>
+            </fieldset>
+          </div>
+
+          <label class="form-label">Пожелания молодожёнам
+            <textarea name="wishes" rows="3" placeholder="Несколько тёплых слов"></textarea>
+          </label>
+
+          <button class="button button--light" id="submit-button" type="submit">Отправить ответ <span>↗</span></button>
+          <p class="form-status" id="form-status"></p>
+          <p class="privacy">Ваши ответы увидят только молодожёны.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Обратный отсчёт -->
+    <section class="page section section--countdown countdown-section">
+      <div class="section__inner reveal">
+        <p class="eyebrow eyebrow--light">До нашей свадьбы</p>
+        <h2>До нашей встречи<br><em>осталось</em></h2>
         <div class="countdown">
           <div><strong id="days">00</strong><span>дней</span></div>
           <div><strong id="hours">00</strong><span>часов</span></div>
@@ -86,242 +301,24 @@
       </div>
     </section>
 
-    <!-- 4. Место -->
-    <section class="page section section--sage" id="venue">
-      <div class="page__inner reveal">
-        <p class="eyebrow">Место проведения</p>
-        <h2>Агроусадьба «Качье»</h2>
-        <figure class="venue">
-          <div class="venue__photo"><img src="images/usadba.jpg" alt="Агроусадьба «Качье»"></div>
-          <figcaption class="venue__info">
-            <h3>Сосновый лес и берег озера</h3>
-            <p>Праздник пройдёт в просторном белоснежном шатре на территории усадьбы: газоны, мощёные дорожки и вода совсем рядом.</p>
-            <p class="venue__address">Гомельский район, СТ «Автомобилист», 23<br>Гомельская область, Беларусь</p>
-            <a class="button" href="https://yandex.ru/maps/org/agrousadba_kachye/221254139237/" target="_blank" rel="noopener">Как добраться</a>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    
-<!-- 5. Тайминг -->
-<section class="page section section--powder">
-  <div class="page__inner reveal">
-    <p class="eyebrow">План нашего дня</p>
-    <h2>История одного счастливого дня</h2>
-    <p class="timeline-intro">
-      От первых встреч до последнего танца —
-      проведём этот день вместе
-    </p>
-
-    <div class="timeline">
-
-      <div class="timeline__item">
-        <div class="timeline__time">15:30</div>
-        <div class="timeline__marker">✧</div>
-        <div class="timeline__content">
-          <h3>Сбор гостей</h3>
-          <p>Встречаемся, обнимаемся и настраиваемся на прекрасный день</p>
-        </div>
-      </div>
-
-      <div class="timeline__item">
-        <div class="timeline__time">16:15</div>
-        <div class="timeline__marker">♡</div>
-        <div class="timeline__content">
-          <h3>Церемония</h3>
-          <p>Самый трогательный момент — начало нашей семейной истории</p>
-        </div>
-      </div>
-
-      <div class="timeline__item">
-        <div class="timeline__time">17:15</div>
-        <div class="timeline__marker">✦</div>
-        <div class="timeline__content">
-          <h3>Свадебный банкет</h3>
-          <p>Праздничный вечер, тёплые поздравления, вкусные угощения и танцы</p>
-        </div>
-      </div>
-
-      <div class="timeline__item">
-        <div class="timeline__time">21:00</div>
-        <div class="timeline__marker">☼</div>
-        <div class="timeline__content">
-          <h3>Свадебный торт</h3>
-          <p>Сладкий момент нашего вечера и красивые воспоминания</p>
-        </div>
-      </div>
-
-      <div class="timeline__item">
-        <div class="timeline__time">23:00</div>
-        <div class="timeline__marker">♕</div>
-        <div class="timeline__content">
-          <h3>Завершение праздника</h3>
-          <p>Последние объятия, улыбки и благодарность за этот день</p>
-        </div>
-      </div>
-
-      <div class="timeline__item">
-        <div class="timeline__time">23:30</div>
-        <div class="timeline__marker">✈</div>
-        <div class="timeline__content">
-          <h3>Трансфер</h3>
-          <p>Отправление гостей обратно домой</p>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="timeline-footer">
-      С любовью, Денис и Инна
-    </div>
-  </div>
-</section>
-
-
-    <!-- 6. Дресс-код -->
-    <section class="page section section--sage" id="dresscode">
-      <div class="page__inner reveal">
-        <p class="eyebrow">Дресс код</p>
-        <h2>Цветовая палитра свадьбы</h2>
-        <p class="body-copy">Мы очень старались сделать торжество красивым и гармоничным, поэтому будем признательны, если вы поддержите цветовую палитру нашей свадьбы.</p>
-        
-<ul class="palette">
-  <li><span class="sw" style="--c:#DCE3D5"></span>Шалфейный</li>
-  <li><span class="sw" style="--c:#EBD5D2"></span>Пудровый</li>
-  <li><span class="sw" style="--c:#DCEAF0"></span>Нежно-голубой</li>
-  <li><span class="sw" style="--c:#B8D1DF"></span>Голубой</li>
-  <li><span class="sw" style="--c:#F7F1E8"></span>Молочный</li>
-</ul>
-
-        <div class="dress-note">
-          <p><b>Джентльменам</b> — костюмы нейтральных или тёмных оттенков.</p>
-          <p><b>Дамам</b> — платья в пол или коктейльные в пастельной гамме.</p>
-          <p><b>Просьба</b> — избегать ярко-белого и цвета невесты.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Подарки -->
-    <section class="page section section--powder">
-      <div class="page__inner reveal">
-        <p class="eyebrow">Подарки</p>
-        <h2>Ваше присутствие — уже подарок</h2>
-        <p class="body-copy">Пожалуйста, воздержитесь от покупки живых цветов: мы не успеем насладиться их красотой до отъезда. Отличной альтернативой станет бутылка любимого алкоголя или книга для нашей домашней коллекции.</p>
-        <div class="chips">
-          <span>🍷 Бутылка вина</span>
-          <span>📖 Книга</span>
-          <span>🎟 Сертификат</span>
-          <span>🧸 В помощь приюту</span>
-        </div>
-      </div>
-    </section>
-
-<!-- 11. Контакты -->
-    <section class="page section section--sage">
-      <div class="page__inner reveal">
-        <div class="note">
-          <b>Мы заботимся о вашем комфорте</b>
-          <p>Для всех желающих будет организован трансфер из Гомеля до усадьбы и обратно. Точное время и место сбора сообщим дополнительно — пожалуйста, отметьте в анкете, нужен ли вам трансфер.</p>
-        </div>
-      </div>
-       <div class="page__inner reveal">
-        <div class="note">
-          <b>Одна маленькая просьба</b>
-          <p>Мы будем очень благодарны, если вы воздержитесь от криков «Горько!». Для нас ценен интимный стиль выражения чувств, и мы хотим, чтобы этот вечер звучал тепло и по-домашнему.</p>
-        </div>
-      </div>
-      <div class="page__inner reveal">
-        <div class="note">
-          <b>Организационные вопросы</b>
-          <p>В день свадьбы мы будем немного заняты, поэтому по всем вопросам и сюрпризам вы можете обратиться к нашему свадебному организатору: <em>имя и телефон</em>.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. Анкета -->
-    <section class="page section section--powder rsvp" id="rsvp">
-      <div class="page__inner reveal">
-        <p class="eyebrow">Пожалуйста, ответьте</p>
-        <h2>Вы с нами?</h2>
-        <p class="body-copy">Заполните, пожалуйста, небольшую анкету до <b>1 апреля 2027 года</b>.</p>
-
-        <form id="rsvp-form">
-          <label>Ваше имя и фамилия <em>*</em>
-            <input type="text" name="name" required placeholder="Например, Анна и Сергей">
-          </label>
-
-          <fieldset>
-            <legend>Сможете присутствовать? <em>*</em></legend>
-            <label class="choice"><input type="radio" name="attendance" value="Да, приду" required> Да, приду с радостью</label>
-            <label class="choice"><input type="radio" name="attendance" value="К сожалению, нет"> К сожалению, не смогу</label>
-          </fieldset>
-
-          <div class="conditional" id="attending-fields" hidden>
-            <fieldset>
-              <legend>Сколько вас будет?</legend>
-              <label class="choice"><input type="radio" name="guests" value="1" checked> Буду один / одна</label>
-              <label class="choice"><input type="radio" name="guests" value="2"> Приду с парой</label>
-            </fieldset>
-
-            <div class="conditional" id="companions-wrap" hidden>
-              <label>Имена спутников
-                <input type="text" name="companions" placeholder="Через запятую">
-              </label>
-            </div>
-
-            <fieldset>
-              <legend>Нужен ли трансфер?</legend>
-              <label class="choice"><input type="radio" name="transferIn" value="Да" required> Да, нужен</label>
-              <label class="choice"><input type="radio" name="transferIn" value="Нет" checked> Нет, доберусь сам(а)</label>
-            </fieldset>
-
-            <fieldset>
-              <legend>Нужен ли трансфер обратно?</legend>
-              <label class="choice"><input type="radio" name="transferOut" value="Да" required> Да, нужен</label>
-              <label class="choice"><input type="radio" name="transferOut" value="Нет" checked> Нет, доберусь сам(а)</label>
-            </fieldset>
-            <label>Пожелания по меню
-              <input type="text" name="menu" placeholder="Например: предпочитаю мясо, не ем рыбу...">
-            </label>
-            <label>Аллергии или ограничения в питании
-              <input type="text" name="allergies" placeholder="Например: без орехов, без лактозы">
-            </label>
-            <fieldset>
-              <legend>Какой алкоголь предпочитаете</legend>
-              <label class="choice"><input type="radio" name="alco" value="1" checked> Вино красное</label>
-              <label class="choice"><input type="radio" name="alco" value="2"> Вино белое</label>
-              <label class="choice"><input type="radio" name="alco" value="3"> Игристое</label>
-              <label class="choice"><input type="radio" name="alco" value="4"> Водка</label>
-              <label class="choice"><input type="radio" name="alco" value="5"> Виски</label>
-              <label class="choice"><input type="radio" name="alco" value="6"> Коньяк</label>
-              <label class="choice"><input type="radio" name="alco" value="7"> Безалкогольные напитки</label>
-            </fieldset>
+    <footer class="page footer">
+      <div class="section__inner reveal">
+        <div class="monogram-wrap monogram--footer">
+          <div class="monogram" aria-label="Денис и Инна">
+            <span class="monogram__letter">Д</span>
+            <span class="monogram__letter monogram__letter--second">И</span>
+            <span class="monogram__amp">&amp;</span>
+            <span class="monogram__names">ДЕНИС · ИННА</span>
           </div>
-
-          <label>Пожелания молодожёнам
-            <textarea name="wishes" rows="3" placeholder="Несколько тёплых слов"></textarea>
-          </label>
-
-          <button class="button" id="submit-button" type="submit">Отправить ответ</button>
-          <p class="form-status" id="form-status"></p>
-          <p class="privacy">Ваши ответы увидят только молодожёны.</p>
-        </form>
-      </div>
-    </section>
-
-    
-
-    <footer class="page section section--sky">
-      <div class="page__inner">
-        <div class="divider">✦</div>
-        <p class="footer-names">Денис <span class="footer-amp">и</span> Инна</p>
-        <small>С нетерпением ждём встречи · 03 · 07 · 2027</small>
+        </div>
+        <p class="footer__names">Денис <span>и</span> Инна</p>
+        <p class="footer__date">С нетерпением ждём встречи · 03 · 07 · 2027</p>
+        <a class="back-to-top" href="#top">Наверх ↑</a>
       </div>
     </footer>
-
   </main>
 
+  <!-- Оставляем текущую логику сайта без изменений -->
   <script src="script.js"></script>
 </body>
 </html>
