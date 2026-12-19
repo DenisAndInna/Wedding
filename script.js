@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const musicToggle = document.querySelector(".music-player__toggle");
   const musicMute = document.querySelector(".music-player__mute");
   const musicVolume = document.querySelector(".music-player__volume input");
-  let musicStarted = false;
   let envelopeOpened = false;
 
   if (music instanceof HTMLAudioElement && musicVolume instanceof HTMLInputElement) {
@@ -54,20 +53,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (envelopeOpened) return;
     envelopeOpened = true;
     if (music instanceof HTMLAudioElement && musicToggle) {
-      musicStarted = true;
       music.volume = 0;
       music.play().catch(error => {
         console.error("Не удалось автоматически включить музыку:", error);
         musicToggle.title = "Нажмите, чтобы включить музыку";
       });
     }
-    intro?.classList.add("open");
     envelope?.classList.add("open");
     window.setTimeout(() => {
       intro?.classList.add("gone");
       document.body.style.overflow = "";
       window.scrollTo({ top: 0, behavior: "instant" });
-      if (musicStarted && music instanceof HTMLAudioElement && musicToggle) {
+      if (music instanceof HTMLAudioElement && musicToggle) {
         music.volume = musicVolume instanceof HTMLInputElement ? Number(musicVolume.value) / 100 : 0.15;
       }
       if (musicToggle) musicToggle.disabled = false;
@@ -90,6 +87,41 @@ document.addEventListener("DOMContentLoaded", () => {
       menuButton?.setAttribute("aria-expanded", "false");
     }
   });
+
+  const venueGallery = document.querySelector(".venue__photo");
+  const venueImage = venueGallery?.querySelector("img");
+  const venueCounter = venueGallery?.querySelector(".venue__gallery-counter");
+  const venuePrevious = venueGallery?.querySelector(".venue__gallery-button--previous");
+  const venueNext = venueGallery?.querySelector(".venue__gallery-button--next");
+  const venuePhotos = [
+    { src: "images/usadba.jpg", alt: "Агроусадьба «Качье»" },
+    { src: "images/kotteg.jpg", alt: "Коттедж на территории агроусадьбы" },
+    { src: "images/besedka.jpg", alt: "Беседка на территории агроусадьбы" },
+    { src: "images/lug.jpg", alt: "Территория агроусадьбы" }
+  ];
+  let venuePhotoIndex = 0;
+  const showVenuePhoto = index => {
+    if (!(venueImage instanceof HTMLImageElement)) return;
+    venuePhotoIndex = (index + venuePhotos.length) % venuePhotos.length;
+    venueImage.src = venuePhotos[venuePhotoIndex].src;
+    venueImage.alt = venuePhotos[venuePhotoIndex].alt;
+    if (venueCounter) venueCounter.textContent = `${venuePhotoIndex + 1} из ${venuePhotos.length}`;
+  };
+  venuePrevious?.addEventListener("click", () => showVenuePhoto(venuePhotoIndex - 1));
+  venueNext?.addEventListener("click", () => showVenuePhoto(venuePhotoIndex + 1));
+  venueGallery?.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") showVenuePhoto(venuePhotoIndex - 1);
+    if (event.key === "ArrowRight") showVenuePhoto(venuePhotoIndex + 1);
+  });
+  let venueTouchStartX = 0;
+  venueGallery?.addEventListener("touchstart", event => {
+    venueTouchStartX = event.changedTouches[0]?.screenX ?? 0;
+  }, { passive: true });
+  venueGallery?.addEventListener("touchend", event => {
+    const touchEndX = event.changedTouches[0]?.screenX ?? venueTouchStartX;
+    const swipeDistance = touchEndX - venueTouchStartX;
+    if (Math.abs(swipeDistance) > 50) showVenuePhoto(venuePhotoIndex + (swipeDistance < 0 ? 1 : -1));
+  }, { passive: true });
 
   // Плавное появление секций
   const revealItems = document.querySelectorAll(".reveal");
