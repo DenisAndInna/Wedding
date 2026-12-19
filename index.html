@@ -17,19 +17,18 @@
   <div class="intro" id="intro">
     <div class="intro__grain"></div>
     <div class="intro__inner">
-      <div class="envelope envelope--art" id="envelope" role="button" tabindex="0" aria-label="Открыть свадебное приглашение">
+      <div class="envelope envelope--art" id="envelope">
         <div class="envelope__paper"></div>
         <div class="envelope__card">
-          <p class="eyebrow">Мы будем счастливы видеть вас</p>
           <img class="envelope__logo" src="images/monogram-clean.png" alt="Монограмма Дениса и Инны">
           <p class="envelope__date">03 · 07 · 2027</p>
         </div>
         <div class="envelope__flap"></div>
         <div class="envelope__front"></div>
         <div class="envelope__lace" aria-hidden="true"></div>
-        <div class="envelope__seal" role="button" tabindex="0" aria-label="Открыть приглашение">
+        <button class="envelope__seal" type="button" aria-label="Открыть приглашение">
           <img src="images/monogram-clean.png" alt="">
-        </div>
+        </button>
       </div>
       <p class="intro__hint">Нажмите на печать, чтобы открыть приглашение</p>
     </div>
@@ -48,13 +47,33 @@
         <a href="#dresscode">Дресс-код</a>
         <a href="#rsvp">Анкета</a>
       </div>
-      <a class="site-nav__rsvp" href="#rsvp">Ответить </a>
+      <div class="music-player">
+        <button class="music-player__toggle" type="button" aria-label="Включить музыку" title="Включить музыку" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="music-player__play-icon" d="M8 5.5v13l10-6.5z"></path>
+            <path class="music-player__pause-icon" d="M8 5.5v13M16 5.5v13"></path>
+          </svg>
+          <span class="music-player__label">Музыка</span>
+        </button>
+        <button class="music-player__mute" type="button" aria-label="Выключить звук" title="Выключить звук" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="music-player__speaker" d="M4 10v4h3l5 4V6l-5 4H4z"></path>
+            <path class="music-player__waves" d="M15 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"></path>
+            <path class="music-player__muted-mark" d="m15 9 6 6m0-6-6 6"></path>
+          </svg>
+        </button>
+        <label class="music-player__volume">
+          <span class="visually-hidden">Громкость музыки</span>
+          <input type="range" min="0" max="100" value="15" aria-label="Громкость музыки">
+        </label>
+      </div>
     </nav>
 
     <!-- Главная обложка -->
     <section class="page hero" id="top">
       <div class="hero__wash"></div>
       <div class="hero__content reveal">
+        <p class="eyebrow">- Получается что так -</p>
         <div class="hero__frame">
           <span class="hero__frame-corner hero__frame-corner--tl"></span>
           <span class="hero__frame-corner hero__frame-corner--tr"></span>
@@ -64,7 +83,6 @@
             <img class="hero__logo" src="images/LOGO_Final_Finalov.png" alt="Монограмма Дениса и Инны">
           </div>
           <p class="hero__date">СУББОТА · 3 ИЮЛЯ · 2027</p>
-          <a class="button button--dark" href="#rsvp">Ответить на приглашение </a>
         </div>
       </div>
       <a class="scroll-hint" href="#invitation" aria-label="Прокрутить вниз"><span></span></a>
@@ -78,20 +96,23 @@
         <p class="body-copy">В нашей жизни скоро случится особенное событие. Нам очень хочется, чтобы рядом были самые близкие и дорогие люди. С радостью приглашаем вас стать частью нашей семейной истории!</p>
         <p class="date-line">БУДЕМ СЧАСТЛИВЫ ВИДЕТЬ ВАС</p>
       </div>
+      <a class="scroll-hint" href="#venue" aria-label="Прокрутить вниз"><span></span></a>
     </section>
 
     <!-- Место проведения -->
     <section class="page section section--paper section--venue" id="venue">
       <div class="section__inner reveal">
-        <p class="eyebrow">Где мы встретимся</p>
-        <h2>Место<br><em>нашей встречи</em></h2>
         <div class="venue-card">
+          <div class="venue-card__heading">
+            <p class="eyebrow">Где мы встретимся</p>
+            <h2>Место<br><em>нашей встречи</em></h2>
+          </div>
           <div class="venue__photo">
             <img src="images/usadba.jpg" alt="Агроусадьба «Качье»">
             <span class="venue__photo-label">Гомельская область · Беларусь</span>
           </div>
           <div class="venue__info">
-            <p class="eyebrow">3 июля 2027</p>
+            <p class="eyebrow venue__date">3 июля 2027</p>
             <h3>Агроусадьба<br><em>«Качье»</em></h3>
             <p>Праздник пройдёт в просторном белоснежном шатре на территории усадьбы: газоны, мощёные дорожки и вода совсем рядом.</p>
             <p class="venue__address">Гомельский район, СТ «Автомобилист», 23<br>Гомельская область, Беларусь</p>
@@ -99,6 +120,7 @@
           </div>
         </div>
       </div>
+      <a class="scroll-hint" href="#program" aria-label="Прокрутить вниз"><span></span></a>
     </section>
 
     <!-- Программа -->
@@ -107,50 +129,52 @@
         <p class="eyebrow eyebrow--light">План нашего дня</p>
         <h2>Программа<br><em>праздника</em></h2>
         <div class="timeline">
+          <svg class="timeline__line" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path class="timeline__line-path" pathLength="1" d="M75 20 V980"></path>
+          </svg>
           <article class="timeline__item">
             <div class="timeline__icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64"><path d="M32 9c-9 0-16 7-16 16 0 13 16 30 16 30s16-17 16-30C48 16 41 9 32 9Z"/><circle cx="32" cy="25" r="6"/></svg>
+              <svg viewBox="0 0 64 64"><circle cx="23" cy="21" r="6"/><circle cx="43" cy="23" r="5"/><path d="M10 50c1-10 6-16 13-16s12 6 13 16M35 39c2-4 5-6 9-6 6 0 10 5 11 13"/></svg>
             </div>
             <span class="timeline__time">15:30</span>
-            <div class="timeline__content"><h3>Сбор гостей</h3></div>
+            <div class="timeline__content">
+              <h3>Сбор гостей</h3>
+              <p>Встречаемся, обнимаемся и настраиваемся на прекрасный день</p>
+            </div>
           </article>
           <article class="timeline__item">
             <div class="timeline__icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64"><path d="M18 48 32 12l14 36M22 39h20M25 31h14M29 22h6M13 51h38"/><path d="M32 12c-4-7-13-3-10 4 2 4 10 8 10 8s8-4 10-8c3-7-6-11-10-4Z"/></svg>
+              <svg viewBox="0 0 64 64"><circle cx="25" cy="36" r="10"/><circle cx="39" cy="36" r="10"/><path d="M32 11v6M15 19l4 4M49 19l-4 4M32 48v6"/></svg>
             </div>
             <span class="timeline__time">16:15</span>
-            <div class="timeline__content"><h3>Церемония</h3></div>
+            <div class="timeline__content">
+              <h3>Церемония</h3>
+              <p>Самый трогательный момент — начало нашей семейной истории</p>
+            </div>
           </article>
           <article class="timeline__item">
             <div class="timeline__icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64"><path d="M12 27h40v25H12zM18 27V17h28v10M24 17v-6h16v6M20 36h24M25 44h14"/><path d="M32 3v6M7 17l5 4M57 17l-5 4"/></svg>
+              <svg viewBox="0 0 64 64"><path d="M12 43h40M17 43a15 15 0 0 1 30 0M20 49h24M32 22v-5"/><circle cx="32" cy="14" r="2"/><path d="M10 24v12M7 24v6M13 24v6M54 23v13"/></svg>
             </div>
             <span class="timeline__time">17:15</span>
-            <div class="timeline__content"><h3>Банкет</h3></div>
-          </article>
-          <article class="timeline__item">
-            <div class="timeline__icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64"><path d="M15 27h34v24H15zM19 27c0-9 6-14 13-14 8 0 13 5 13 14M24 13l-5-6M32 13V5M40 13l5-6M23 38h18"/></svg>
+            <div class="timeline__content">
+              <h3>Свадебный банкет</h3>
+              <p>Праздничный вечер, тёплые поздравления, вкусные угощения и танцы</p>
             </div>
-            <span class="timeline__time">21:00</span>
-            <div class="timeline__content"><h3>Торт</h3></div>
           </article>
           <article class="timeline__item">
             <div class="timeline__icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64"><path d="M12 48h40M18 48c5-14 12-21 21-21 5 0 9 2 13 6M24 27l-8-7M42 27l8-7M32 23V10M24 17h16"/></svg>
+              <svg viewBox="0 0 64 64"><path d="M32 49S15 39 15 26c0-7 8-11 13-5l4 5 4-5c5-6 13-2 13 5 0 13-17 23-17 23Z"/><path d="M11 13v8M7 17h8M52 10v10M47 15h10"/></svg>
             </div>
             <span class="timeline__time">23:00</span>
-            <div class="timeline__content"><h3>Финал</h3></div>
-          </article>
-          <article class="timeline__item">
-            <div class="timeline__icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64"><path d="M10 45h44M15 45l7-18h22l7 18M22 27l5-10h12l5 10M19 45v7M47 45v7M23 38h18"/><circle cx="22" cy="45" r="4"/><circle cx="44" cy="45" r="4"/></svg>
+            <div class="timeline__content">
+              <h3>Завершение праздника</h3>
+              <p>Последние объятия, улыбки и благодарность за этот день</p>
             </div>
-            <span class="timeline__time">23:30</span>
-            <div class="timeline__content"><h3>Трансфер</h3></div>
           </article>
         </div>
       </div>
+            <a class="scroll-hint" href="#dresscode" aria-label="Прокрутить вниз"><span></span></a>
     </section>
 
     <!-- Дресс-код -->
@@ -159,23 +183,22 @@
         <p class="eyebrow">Будем красивой гармонией</p>
         <h2>Дресс-код<br><em>свадьбы</em></h2>
         <p class="body-copy">Мы будем признательны, если вы поддержите цветовую палитру нашего праздника.</p>
-        <img class="dresscode-art" src="images/table-setting.webp" alt="Акварельная сервировка с зелёными листьями и золотыми деталями">
+        <img class="dresscode-art" src="images/dresscode-guests.png" alt="Примеры праздничных образов в цветах свадебного дресс-кода">
         <div class="palette" aria-label="Цветовая палитра свадьбы">
-          <div class="palette__swatch"><span style="--swatch:#aebbc7"></span><small>Голубой</small></div>
+          <div class="palette__swatch"><span style="--swatch:#aebbc7"></span><small>Небесно голуюой</small></div>
           <div class="palette__swatch"><span style="--swatch:#d7aeb5"></span><small>Пыльная роза</small></div>
-          <div class="palette__swatch"><span style="--swatch:#bfcaa7"></span><small>Салатовый</small></div>
+          <div class="palette__swatch"><span style="--swatch:#bfcaa7"></span><small>Шалфейный</small></div>
           <div class="palette__swatch"><span style="--swatch:#5f7556"></span><small>Зелёный</small></div>
           <div class="palette__swatch"><span style="--swatch:#cdbba5"></span><small>Песочный</small></div>
           <div class="palette__swatch"><span style="--swatch:#d8c3a8"></span><small>Карамельный</small></div>
           <div class="palette__swatch"><span style="--swatch:#8a796d"></span><small>Кофейный</small></div>
-          <div class="palette__swatch"><span style="--swatch:#4e4a45"></span><small>Графитовый</small></div>
+          <div class="palette__swatch"><span style="--swatch:#4e4a45"></span><small>Темно серый</small></div>
         </div>
         <div class="dress-note">
-          <div><b>Джентльменам</b><p>Костюмы нейтральных или тёмных оттенков.</p></div>
-          <div><b>Дамам</b><p>Платья в пастельной, природной гамме.</p></div>
           <div><b>Просьба</b><p>Избегать ярко-белого и цвета невесты.</p></div>
         </div>
       </div>
+        <a class="scroll-hint" href="#gifts" aria-label="Прокрутить вниз"><span></span></a>
     </section>
 
     <!-- Подарки и важные просьбы -->
@@ -185,27 +208,36 @@
         <h2>От всего<br><em>сердца</em></h2>
         <div class="info-grid">
           <article class="info-card">
-            <span class="info-card__symbol" aria-hidden="true">✧</span>
+            <span class="info-card__symbol" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M12 29h40v26H12zM9 21h46v10H9zM32 21v34"/><path d="M32 21c-3-8-14-11-16-5-2 5 6 8 16 5ZM32 21c3-8 14-11 16-5 2 5-6 8-16 5Z"/></svg>
+            </span>
             <h3>Ваше присутствие — уже подарок</h3>
-            <p>Пожалуйста, воздержитесь от покупки живых цветов: мы не успеем насладиться их красотой до отъезда. Отличной альтернативой станет бутылка любимого напитка или книга для нашей домашней коллекции.</p>
+            <p>Мы будем рады, еслй вы откажетесь от покупки живых цветов и замените их бутылочкой любимого алкогольного напитка или книгой на ваш вкус для нашей домашней коллекции</p>
           </article>
           <article class="info-card">
-            <span class="info-card__symbol" aria-hidden="true">♡</span>
+            <span class="info-card__symbol" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M12 13h40v30H30l-12 9v-9h-6z"/><path d="M21 24h21M21 31h15M43 24l9 9M52 24l-9 9"/></svg>
+            </span>
             <h3>Одна маленькая просьба</h3>
             <p>Мы будем очень благодарны, если вы воздержитесь от криков «Горько!». Для нас ценен интимный стиль выражения чувств, и мы хотим, чтобы этот вечер звучал тепло и по-домашнему.</p>
           </article>
           <article class="info-card">
-            <span class="info-card__symbol" aria-hidden="true">⌁</span>
+            <span class="info-card__symbol" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M9 20h30v27H9zM39 29h10l7 9v9H39z"/><circle cx="20" cy="49" r="4"/><circle cx="47" cy="49" r="4"/><path d="M14 26h20M43 34h5l4 5H43z"/></svg>
+            </span>
             <h3>Трансфер для гостей</h3>
-            <p>Для всех желающих будет организован трансфер из Гомеля до усадьбы и обратно. Пожалуйста, отметьте в анкете, нужен ли вам трансфер в обе стороны.</p>
+            <p>Для всех желающих будет организован трансфер из Гомеля до усадьбы и обратно. Пожалуйста, отметьте в анкете, нужен ли вам трансфер.</p>
           </article>
           <article class="info-card">
-            <span class="info-card__symbol" aria-hidden="true">✉</span>
+            <span class="info-card__symbol" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M14 17h36v39H14zM22 11v12M42 11v12M14 28h36M21 36h9M21 44h9M37 39l4 4 8-9"/></svg>
+            </span>
             <h3>Организационные вопросы</h3>
-            <p>В день свадьбы мы будем немного заняты. По всем вопросам и сюрпризам вы сможете обратиться к нашему свадебному организатору: <em>имя и телефон</em>.</p>
+            <p>В день свадьбы мы будем немного заняты. По всем вопросам и сюрпризам вы сможете обратиться к нашему свадебному организатору:<br><em>Ольга +375(29)672-91-00</em> .</p>
           </article>
         </div>
       </div>
+      <a class="scroll-hint" href="#rsvp" aria-label="Прокрутить вниз"><span></span></a>
     </section>
 
     <!-- Анкета: ID и name сохранены для текущего script.js -->
@@ -260,13 +292,13 @@
 
             <fieldset>
               <legend>Какой алкоголь предпочитаете?</legend>
-              <label class="choice"><input type="radio" name="alco" value="1" checked> <span>Вино красное</span></label>
-              <label class="choice"><input type="radio" name="alco" value="2"> <span>Вино белое</span></label>
-              <label class="choice"><input type="radio" name="alco" value="3"> <span>Игристое</span></label>
-              <label class="choice"><input type="radio" name="alco" value="4"> <span>Водка</span></label>
-              <label class="choice"><input type="radio" name="alco" value="5"> <span>Виски</span></label>
-              <label class="choice"><input type="radio" name="alco" value="6"> <span>Коньяк</span></label>
-              <label class="choice"><input type="radio" name="alco" value="7"> <span>Безалкогольные напитки</span></label>
+              <label class="choice"><input type="checkbox" name="alco" value="1" checked> <span>Вино красное</span></label>
+              <label class="choice"><input type="checkbox" name="alco" value="2"> <span>Вино белое</span></label>
+              <label class="choice"><input type="checkbox" name="alco" value="3"> <span>Игристое</span></label>
+              <label class="choice"><input type="checkbox" name="alco" value="4"> <span>Водка</span></label>
+              <label class="choice"><input type="checkbox" name="alco" value="5"> <span>Виски</span></label>
+              <label class="choice"><input type="checkbox" name="alco" value="6"> <span>Коньяк</span></label>
+              <label class="choice"><input type="checkbox" name="alco" value="7"> <span>Безалкогольные напитки</span></label>
             </fieldset>
           </div>
 
@@ -279,10 +311,11 @@
           <p class="privacy">Ваши ответы увидят только молодожёны.</p>
         </form>
       </div>
+      <a class="scroll-hint" href="#countdown" aria-label="Прокрутить вниз"><span></span></a>
     </section>
 
     <!-- Обратный отсчёт -->
-    <section class="page section section--countdown countdown-section">
+    <section class="page section section--countdown countdown-section" id="countdown">
       <div class="section__inner reveal">
         <p class="eyebrow eyebrow--light">До нашей свадьбы</p>
         <h2>До нашей встречи<br><em>осталось</em></h2>
@@ -293,17 +326,20 @@
           <div><strong id="seconds">00</strong><span>секунд</span></div>
         </div>
       </div>
+      <a class="scroll-hint" href="#footer" aria-label="Прокрутить вниз"><span></span></a>
     </section>
 
-    <footer class="page footer">
+    <footer class="page footer" id="footer">
       <div class="section__inner reveal">
         <img class="footer__logo" src="images/monogram-clean.png" alt="Денис и Инна">
-        <p class="footer__date">С нетерпением ждём встречи · 03 · 07 · 2027</p>
+        <p class="footer__date">С нетерпением ждём встречи </p>
+           <p class="footer__date2">· 03 · 07 · 2027 ·</p>
         <a class="back-to-top" href="#top">Наверх ↑</a>
       </div>
     </footer>
   </main>
 
+  <audio id="wedding-music" src="audio/Iron.mp3" preload="none" loop></audio>
   <!-- Оставляем текущую логику сайта без изменений -->
   <script src="script.js"></script>
 </body>
