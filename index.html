@@ -18,14 +18,10 @@
     <div class="intro__grain"></div>
     <div class="intro__inner">
       <div class="envelope envelope--art" id="envelope">
-        <div class="envelope__paper"></div>
         <div class="envelope__card">
           <img class="envelope__logo" src="images/monogram-clean.png" alt="Монограмма Дениса и Инны">
           <p class="envelope__date">03 · 07 · 2027</p>
         </div>
-        <div class="envelope__flap"></div>
-        <div class="envelope__front"></div>
-        <div class="envelope__lace" aria-hidden="true"></div>
         <button class="envelope__seal" type="button" aria-label="Открыть приглашение">
           <img src="images/monogram-clean.png" alt="">
         </button>
@@ -75,10 +71,6 @@
       <div class="hero__content reveal">
         <p class="eyebrow">- Получается что так -</p>
         <div class="hero__frame">
-          <span class="hero__frame-corner hero__frame-corner--tl"></span>
-          <span class="hero__frame-corner hero__frame-corner--tr"></span>
-          <span class="hero__frame-corner hero__frame-corner--bl"></span>
-          <span class="hero__frame-corner hero__frame-corner--br"></span>
           <div class="monogram-wrap">
             <img class="hero__logo" src="images/LOGO_Final_Finalov.png" alt="Монограмма Дениса и Инны">
           </div>
@@ -107,15 +99,23 @@
             <p class="eyebrow">Где мы встретимся</p>
             <h2>Место<br><em>нашей встречи</em></h2>
           </div>
-          <div class="venue__photo">
+          <div class="venue__photo" role="group" aria-roledescription="Карусель" aria-label="Фотографии места проведения" tabindex="0">
             <img src="images/usadba.jpg" alt="Агроусадьба «Качье»">
             <span class="venue__photo-label">Гомельская область · Беларусь</span>
+            <button class="venue__gallery-button venue__gallery-button--previous" type="button" aria-label="Предыдущее фото">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+            <button class="venue__gallery-button venue__gallery-button--next" type="button" aria-label="Следующее фото">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+            <span class="venue__gallery-counter" aria-live="polite">1 из 4</span>
           </div>
           <div class="venue__info">
             <p class="eyebrow venue__date">3 июля 2027</p>
             <h3>Агроусадьба<br><em>«Качье»</em></h3>
             <p>Праздник пройдёт в просторном белоснежном шатре на территории усадьбы: газоны, мощёные дорожки и вода совсем рядом.</p>
             <p class="venue__address">Гомельский район, СТ «Автомобилист», 23<br>Гомельская область, Беларусь</p>
+            <p class="venue__notice"><strong>Символично:</strong> место проведения находится в пограничной зоне. Обязательно имейте при себе документы, удостоверяющие личность, так как по пути есть проверяющие контрольные посты.</p>
             <a class="button button--dark" href="https://yandex.ru/maps/org/agrousadba_kachye/221254139237/" target="_blank" rel="noopener">Как добраться </a>
           </div>
         </div>
@@ -234,6 +234,13 @@
             </span>
             <h3>Организационные вопросы</h3>
             <p>В день свадьбы мы будем немного заняты. По всем вопросам и сюрпризам вы сможете обратиться к нашему свадебному организатору:<br><em>Ольга +375(29)672-91-00</em> .</p>
+          </article>
+          <article class="info-card info-card--wide">
+            <span class="info-card__symbol" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><circle cx="25" cy="15" r="5"/><path d="M25 21v14m0-8-8 6m8-6 9 6m-9 2-7 12m7-12 9 12"/><path d="M43 13c-3-4-10 0-5 5l5 4 5-4c5-5-2-9-5-5Z"/></svg>
+            </span>
+            <h3>Дети</h3>
+            <p>Формат мероприятия и место торжества не предполагают наличия детских зон или аниматоров. Поэтому, ради вашего спокойствия и безопасности ребёнка, пожалуйста, заранее запланируйте, кому вы сможете оставить его на время свадьбы.</p>
           </article>
         </div>
       </div>
