@@ -5,23 +5,76 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxXOf-u_kthTb
 document.addEventListener("DOMContentLoaded", () => {
   const intro = document.getElementById("intro");
   const envelope = document.getElementById("envelope");
+  const envelopeSeal = envelope?.querySelector(".envelope__seal");
+  const music = document.getElementById("wedding-music");
+  const musicToggle = document.querySelector(".music-player__toggle");
+  const musicMute = document.querySelector(".music-player__mute");
+  const musicVolume = document.querySelector(".music-player__volume input");
+  let musicStarted = false;
   let envelopeOpened = false;
+
+  if (music instanceof HTMLAudioElement && musicVolume instanceof HTMLInputElement) {
+    music.volume = Number(musicVolume.value) / 100;
+    musicVolume.addEventListener("input", () => {
+      music.volume = Number(musicVolume.value) / 100;
+    });
+    musicToggle?.addEventListener("click", () => {
+      if (music.paused) {
+        music.play().catch(error => {
+          console.error("Не удалось включить музыку:", error);
+          musicToggle.title = "Не удалось включить музыку. Попробуйте ещё раз";
+        });
+      } else {
+        music.pause();
+      }
+    });
+    musicMute?.addEventListener("click", () => {
+      music.muted = !music.muted;
+      updateMuteToggle();
+    });
+    const updateMusicToggle = () => {
+      const playing = !music.paused;
+      musicToggle?.classList.toggle("is-playing", playing);
+      musicToggle?.setAttribute("aria-label", playing ? "Поставить музыку на паузу" : "Включить музыку");
+      if (musicToggle) musicToggle.title = playing ? "Поставить музыку на паузу" : "Включить музыку";
+    };
+    const updateMuteToggle = () => {
+      const muted = music.muted;
+      musicMute?.classList.toggle("is-muted", muted);
+      musicMute?.setAttribute("aria-label", muted ? "Включить звук" : "Выключить звук");
+      if (musicMute) musicMute.title = muted ? "Включить звук" : "Выключить звук";
+    };
+    music.addEventListener("play", updateMusicToggle);
+    music.addEventListener("pause", updateMusicToggle);
+    music.addEventListener("volumechange", updateMuteToggle);
+    updateMuteToggle();
+  }
 
   function openEnvelope() {
     if (envelopeOpened) return;
     envelopeOpened = true;
+    if (music instanceof HTMLAudioElement && musicToggle) {
+      musicStarted = true;
+      music.volume = 0;
+      music.play().catch(error => {
+        console.error("Не удалось автоматически включить музыку:", error);
+        musicToggle.title = "Нажмите, чтобы включить музыку";
+      });
+    }
     intro?.classList.add("open");
     envelope?.classList.add("open");
     window.setTimeout(() => {
       intro?.classList.add("gone");
       document.body.style.overflow = "";
       window.scrollTo({ top: 0, behavior: "instant" });
+      if (musicStarted && music instanceof HTMLAudioElement && musicToggle) {
+        music.volume = musicVolume instanceof HTMLInputElement ? Number(musicVolume.value) / 100 : 0.15;
+      }
+      if (musicToggle) musicToggle.disabled = false;
+      if (musicMute) musicMute.disabled = false;
     }, 4200);
   }
-  envelope?.addEventListener("click", openEnvelope);
-  envelope?.addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(); }
-  });
+  envelopeSeal?.addEventListener("click", openEnvelope);
   if (intro && !intro.classList.contains("gone")) document.body.style.overflow = "hidden";
 
   const nav = document.querySelector(".site-nav");
@@ -98,7 +151,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (button) { button.disabled = true; button.textContent = "Отправляем…"; }
     if (status) status.textContent = "Пожалуйста, подождите…";
 
-    const payload = Object.fromEntries(new FormData(form).entries());
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+    payload.alco = formData.getAll("alco").join(", ");
     try {
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
